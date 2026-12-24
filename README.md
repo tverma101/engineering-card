@@ -29,6 +29,18 @@ Example request: “Use engineering-card to explain this topic as a compact refe
 
 The output should be a self-contained HTML file with inline CSS and no external dependencies. When a PNG is requested, render the actual HTML at 2× device scale rather than redrawing it with an image model.
 
+## Verify print layout (optional development check)
+
+The delivered HTML has no runtime dependencies. To run the regression check for
+printed table content and one-page A3 output in Chromium, install Node.js 22+
+and run:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
 ## Files
 
 - `SKILL.md` — agent instructions and triggering metadata.
